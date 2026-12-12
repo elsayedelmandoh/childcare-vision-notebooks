@@ -19,7 +19,6 @@ with one entry point per task.
 - [What the numbers mean](#what-the-numbers-mean)
 - [Sample media](#sample-media)
 - [Limits](#limits)
-- [Sources](#sources)
 - [Contributing](#contributing)
 - [Author](#author)
 
@@ -39,10 +38,10 @@ The poster frame is the last frame of the same run.
 
 | Task | Entry point | Model | Input | Output |
 | --- | --- | --- | --- | --- |
-| Kids and caregivers | `childcare-detect` | YOLOv8n, fine-tuned here on the nursery dataset | image or clip | boxes, per-class counts, annotated frame |
-| Activity | `childcare-activity` | R2Plus1D-18 action recogniser (Kinetics-400), on a person crop | clip or frame | activity group plus the top Kinetics classes |
-| Facial expression | `childcare-emotion` | YuNet face detector, ViT expression classifier | image or clip | per-face expression, per-track state, per-window state |
-| Clothing | `childcare-clothing` | SegFormer B2 (ATR clothing) plus ResNet50 features | one image, optionally a second to compare | garment masks, coverage, cosine similarity |
+| Kids and caregivers | `childcare-detect` | [YOLOv8n](https://docs.ultralytics.com/models/yolov8/), fine-tuned here on the [nursery dataset](https://universe.roboflow.com/guardian-angel/nursery_project/dataset/1) | image or clip | boxes, per-class counts, annotated frame |
+| Activity | `childcare-activity` | [R2Plus1D-18](https://pytorch.org/vision/stable/models/generated/torchvision.models.video.r2plus1d_18.html) action recogniser, trained on [Kinetics-400](https://arxiv.org/abs/1705.06950), read on a person crop | clip or frame | activity group plus the top Kinetics classes |
+| Facial expression | `childcare-emotion` | [YuNet](https://github.com/opencv/opencv_zoo) face detector, [ViT expression classifier](https://huggingface.co/trpakov/vit-face-expression) | image or clip | per-face expression, per-track state, per-window state |
+| Clothing | `childcare-clothing` | [SegFormer B2](https://huggingface.co/mattmdjaga/segformer_b2_clothes) trained on ATR clothing classes, from the [SegFormer paper](https://arxiv.org/abs/2105.15203), plus ResNet50 features | one image, optionally a second to compare | garment masks, coverage, cosine similarity |
 
 Every task takes `--image` or `--clip`, writes its annotated output and a JSON file with
 `--out`, and prints a short summary. `--json` prints the whole result instead.
@@ -90,8 +89,11 @@ pip install -e .
 
 `requirements.txt` pins every version this was built and verified with. The detector
 weights ship in `models/`, so nothing else has to be downloaded to run the detection task.
-The other three tasks pull their pretrained weights from Hugging Face and torchvision on
-first use, and cache them outside the repository.
+The other three tasks pull their pretrained weights on first use and cache them outside
+the repository: the [expression classifier](https://huggingface.co/trpakov/vit-face-expression)
+and the [clothing segmenter](https://huggingface.co/mattmdjaga/segformer_b2_clothes) from the
+Hub, the [action recogniser](https://pytorch.org/vision/stable/models/generated/torchvision.models.video.r2plus1d_18.html)
+from torchvision.
 
 ## How to run each task
 
@@ -162,7 +164,7 @@ notebooks' numbers are what those notebooks printed when they were written:
 
 The shipped detector is smaller and shorter than the notebook's, because the notebook's
 weights were not in the repository and the training had to run on one CPU core. Its
-numbers come from the same 14 validation images, and `docs/training.md` has the command.
+numbers come from the same 14 validation images of the [nursery dataset](https://universe.roboflow.com/guardian-angel/nursery_project/dataset/1), and `docs/training.md` has the command.
 The activity, expression and clothing pipelines use pretrained models and report no
 accuracy of their own: there is no labelled evaluation set for those tasks in this
 repository, and inventing one would be worse than saying so.
@@ -171,7 +173,7 @@ repository, and inventing one would be worse than saying so.
 
 `samples/` holds seven public images and one eight second clip, all with a licence that
 allows reuse: Wikimedia Commons files under CC0, CC BY 2.0, CC BY 2.5 and CC BY-SA 4.0,
-plus one validation frame from the CC BY 4.0 nursery dataset. `samples/SOURCES.md` lists
+plus one validation frame from the CC BY 4.0 [nursery dataset](https://universe.roboflow.com/guardian-angel/nursery_project/dataset/1). `samples/SOURCES.md` lists
 every file with its source page and licence. `nursery_playroom.jpg` is a validation frame
 the detector never trained on; the other images are unrelated to the training data and are
 there so each task can be run without downloading anything.
@@ -195,15 +197,6 @@ there so each task can be run without downloading anything.
 - The detector was trained on 58 images from one nursery. It will not transfer to a
   different room, camera height or age group without more data.
 - Everything runs on CPU in seconds per image; nothing here is real-time.
-
-## Sources
-
-- Dataset: [nursery_project, version 1](https://universe.roboflow.com/guardian-angel/nursery_project/dataset/1), guardian angel workspace, CC BY 4.0
-- Action recognition: [R2Plus1D-18 in torchvision](https://pytorch.org/vision/stable/models/generated/torchvision.models.video.r2plus1d_18.html), from [The Kinetics Human Action Video Dataset](https://arxiv.org/abs/1705.06950)
-- Expression classifier: [trpakov/vit-face-expression](https://huggingface.co/trpakov/vit-face-expression) on Hugging Face
-- Face detector: [opencv_zoo](https://github.com/opencv/opencv_zoo), YuNet
-- Clothing segmentation: [mattmdjaga/segformer_b2_clothes](https://huggingface.co/mattmdjaga/segformer_b2_clothes), from [SegFormer](https://arxiv.org/abs/2105.15203)
-- Detector: [Ultralytics YOLOv8](https://docs.ultralytics.com/models/yolov8/)
 
 ## Contributing
 
