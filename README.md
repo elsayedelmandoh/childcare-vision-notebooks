@@ -2,6 +2,12 @@
 
 Computer-vision notebooks around watching over a child: who is in the room, what they are doing, how they look and what they are wearing.
 
+## Figure
+
+![The four tasks, the model behind each one, and the numbers the notebooks printed.](docs/figures/fig-childcare-vision.png)
+
+The four tasks with their models and their measured numbers: the activity model at 86.59% test accuracy with ResNet50 fine-tuned on two classes, and the kids and caregivers detector at mAP50 0.9899, precision 0.9736, recall 0.9740 and mAP50-95 0.6893 with YOLOv8s. The feelings notebook carries the test plan and no model, and the clothing notebook produces feature comparisons without a metric, so both say none.
+
 ## The four notebooks
 
 | Folder | Notebook | What it covers |
