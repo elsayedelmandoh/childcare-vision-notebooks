@@ -1,4 +1,4 @@
-# guardian-angel
+# Childcare vision notebooks
 
 Computer-vision notebooks around watching over a child: who is in the room, what they are doing, how they look and what they are wearing.
 
