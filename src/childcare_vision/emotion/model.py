@@ -48,6 +48,9 @@ class FaceDetector:
             self.detector = cv2.FaceDetectorYN.create(
                 str(weights), "", (320, 320), score_threshold, 0.3, 5000)
         elif kind == "haar":
+            if not hasattr(cv2, "CascadeClassifier"):
+                raise SystemExit("this OpenCV build has no Haar cascade support; "
+                                 "use --detector yunet, or install OpenCV 4.x")
             path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
             self.cascade = cv2.CascadeClassifier(path)
             if self.cascade.empty():

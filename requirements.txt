@@ -1,7 +1,10 @@
 # Versions this repository was built and verified against: Python 3.10, CPU only.
+# ultralytics requires opencv-python, so both OpenCV packages are pinned to the same
+# 4.x release: OpenCV 5 removed the Haar cascade API that the emotion fallback uses.
 numpy==2.2.6
 pillow==12.3.0
-opencv-python-headless==5.1.0.95
+opencv-python==4.11.0.86
+opencv-python-headless==4.11.0.86
 torch==2.14.1
 torchvision==0.29.2
 ultralytics==8.4.235
