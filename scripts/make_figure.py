@@ -86,7 +86,7 @@ def main() -> int:
 
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(TARGET, optimize=True)
-    print(f"wrote {TARGET} ({canvas.width}x{canvas.height})")
+    print(f"wrote {TARGET.relative_to(ROOT)} ({canvas.width}x{canvas.height})")
     return 0
 
 

@@ -10,6 +10,7 @@ with one entry point per task.
 
 ## Contents
 
+- [Demo](#demo)
 - [What runs](#what-runs)
 - [Results](#results)
 - [Setup](#setup)
@@ -21,6 +22,18 @@ with one entry point per task.
 - [Sources](#sources)
 - [Contributing](#contributing)
 - [Author](#author)
+
+## Demo
+
+[![The four entry points running in a terminal, with their output.](docs/media/demo-poster.png)](docs/media/demo.mp4)
+
+Twenty-three seconds of the four entry points running on the sample media, with the
+output they print: nine kids and two caregivers in the clip, `playing` at 0.82, `happy`
+at 0.99 for the face, a `Dress` at 26% coverage and a 0.372 cosine against a second
+dress, then the figure being rebuilt. The recording is the real terminal session,
+captured through a pty with its own output and timing and encoded to h264; there is no
+desktop on the machine that built it, so it is the terminal rather than a window manager.
+The poster frame is the last frame of the same run.
 
 ## What runs
 
