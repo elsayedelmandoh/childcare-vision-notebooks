@@ -1,0 +1,69 @@
+{
+  "task": "emotion",
+  "input": "samples/images/crying_girl.jpg",
+  "kind": "image",
+  "model": "trpakov/vit-face-expression, rolled up to happy / neutral / sad",
+  "detector": "YuNet (opencv_zoo) + trpakov/vit-face-expression",
+  "window_seconds": 30.0,
+  "frames_analysed": 1,
+  "faces": [
+    {
+      "time": 0.0,
+      "track": 1,
+      "box": [
+        350,
+        243,
+        491,
+        631
+      ],
+      "expression": "sad",
+      "confidence": 0.9873,
+      "states": {
+        "happy": 0.0009,
+        "neutral": 0.0023,
+        "sad": 0.9968
+      },
+      "top": [
+        {
+          "label": "sad",
+          "prob": 0.9873
+        },
+        {
+          "label": "fear",
+          "prob": 0.005
+        },
+        {
+          "label": "angry",
+          "prob": 0.0031
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "track": 1,
+      "frames": 1,
+      "share": {
+        "happy": 0.0009,
+        "neutral": 0.0023,
+        "sad": 0.9968
+      },
+      "state": "sad"
+    }
+  ],
+  "windows": [
+    {
+      "start": 0.0,
+      "end": 30.0,
+      "faces": 1,
+      "share": {
+        "happy": 0.0009,
+        "neutral": 0.0023,
+        "sad": 0.9968
+      },
+      "state": "sad"
+    }
+  ],
+  "state": "sad",
+  "seconds": 0.6
+}

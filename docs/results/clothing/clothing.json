@@ -1,0 +1,25 @@
+{
+  "task": "clothing",
+  "input": "samples/images/uzbek_dress.jpg",
+  "model": "SegFormer B2 (ATR clothing), ResNet50 pooled features for the comparison",
+  "garments": [
+    {
+      "label": "Dress",
+      "area_px": 84556,
+      "coverage": 0.2584,
+      "box": [
+        30,
+        103,
+        688,
+        376
+      ],
+      "mean_rgb": [
+        183,
+        139,
+        92
+      ]
+    }
+  ],
+  "similarity": null,
+  "seconds": 2.34
+}
