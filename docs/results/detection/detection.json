@@ -1,0 +1,167 @@
+{
+  "task": "detection",
+  "input": "samples/images/nursery_playroom.jpg",
+  "kind": "image",
+  "model": "YOLOv8n, fine-tuned on the nursery kids/caregiver dataset",
+  "weights": "models/kids_caregivers_yolov8n.pt",
+  "confidence_threshold": 0.25,
+  "frames_analysed": 1,
+  "counts": {
+    "kids": 6,
+    "caregiver": 1
+  },
+  "detections": [
+    {
+      "class": "caregiver",
+      "confidence": 0.9457,
+      "box": [
+        334.9,
+        131.7,
+        433.5,
+        409.8
+      ]
+    },
+    {
+      "class": "kids",
+      "confidence": 0.9024,
+      "box": [
+        110.2,
+        319.8,
+        189.5,
+        490.1
+      ]
+    },
+    {
+      "class": "kids",
+      "confidence": 0.8835,
+      "box": [
+        68.0,
+        362.7,
+        156.9,
+        594.5
+      ]
+    },
+    {
+      "class": "kids",
+      "confidence": 0.8236,
+      "box": [
+        186.4,
+        347.3,
+        254.6,
+        504.0
+      ]
+    },
+    {
+      "class": "kids",
+      "confidence": 0.7885,
+      "box": [
+        254.8,
+        313.7,
+        337.6,
+        562.4
+      ]
+    },
+    {
+      "class": "kids",
+      "confidence": 0.7815,
+      "box": [
+        332.1,
+        321.6,
+        466.3,
+        535.5
+      ]
+    },
+    {
+      "class": "kids",
+      "confidence": 0.6906,
+      "box": [
+        252.7,
+        524.6,
+        340.9,
+        639.7
+      ]
+    }
+  ],
+  "per_frame": [
+    {
+      "time": 0.0,
+      "counts": {
+        "kids": 6,
+        "caregiver": 1
+      },
+      "detections": [
+        {
+          "class": "caregiver",
+          "confidence": 0.9457,
+          "box": [
+            334.9,
+            131.7,
+            433.5,
+            409.8
+          ]
+        },
+        {
+          "class": "kids",
+          "confidence": 0.9024,
+          "box": [
+            110.2,
+            319.8,
+            189.5,
+            490.1
+          ]
+        },
+        {
+          "class": "kids",
+          "confidence": 0.8835,
+          "box": [
+            68.0,
+            362.7,
+            156.9,
+            594.5
+          ]
+        },
+        {
+          "class": "kids",
+          "confidence": 0.8236,
+          "box": [
+            186.4,
+            347.3,
+            254.6,
+            504.0
+          ]
+        },
+        {
+          "class": "kids",
+          "confidence": 0.7885,
+          "box": [
+            254.8,
+            313.7,
+            337.6,
+            562.4
+          ]
+        },
+        {
+          "class": "kids",
+          "confidence": 0.7815,
+          "box": [
+            332.1,
+            321.6,
+            466.3,
+            535.5
+          ]
+        },
+        {
+          "class": "kids",
+          "confidence": 0.6906,
+          "box": [
+            252.7,
+            524.6,
+            340.9,
+            639.7
+          ]
+        }
+      ]
+    }
+  ],
+  "seconds": 0.08
+}

@@ -1,0 +1,76 @@
+{
+  "task": "activity",
+  "input": "samples/clips/children_playing.mp4",
+  "kind": "clip",
+  "model": "r2plus1d_18, Kinetics-400 (torchvision)",
+  "frames_sampled": 16,
+  "activity": "playing",
+  "activity_confidence": 0.8206,
+  "groups": {
+    "playing": 0.8206,
+    "learning": 0.0,
+    "eating": 0.0,
+    "resting": 0.0,
+    "care": 0.0
+  },
+  "top": [
+    {
+      "label": "playing cricket",
+      "prob": 0.8035
+    },
+    {
+      "label": "high jump",
+      "prob": 0.0487
+    },
+    {
+      "label": "planting trees",
+      "prob": 0.0262
+    },
+    {
+      "label": "playing kickball",
+      "prob": 0.0171
+    },
+    {
+      "label": "waiting in line",
+      "prob": 0.0163
+    }
+  ],
+  "windows": [
+    {
+      "start": 0.0,
+      "end": 7.5,
+      "frames": 16,
+      "top": [
+        {
+          "label": "playing cricket",
+          "prob": 0.8035
+        },
+        {
+          "label": "high jump",
+          "prob": 0.0487
+        },
+        {
+          "label": "planting trees",
+          "prob": 0.0262
+        },
+        {
+          "label": "playing kickball",
+          "prob": 0.0171
+        },
+        {
+          "label": "waiting in line",
+          "prob": 0.0163
+        }
+      ],
+      "groups": {
+        "playing": 0.8206,
+        "learning": 0.0,
+        "eating": 0.0,
+        "resting": 0.0,
+        "care": 0.0
+      }
+    }
+  ],
+  "cropped_to_person": true,
+  "seconds": 1.53
+}

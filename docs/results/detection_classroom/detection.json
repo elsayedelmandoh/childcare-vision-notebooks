@@ -1,0 +1,47 @@
+{
+  "task": "detection",
+  "input": "samples/images/classroom_blocks.jpg",
+  "kind": "image",
+  "model": "YOLOv8n, fine-tuned on the nursery kids/caregiver dataset",
+  "weights": "models/kids_caregivers_yolov8n.pt",
+  "confidence_threshold": 0.25,
+  "frames_analysed": 1,
+  "counts": {
+    "kids": 1,
+    "caregiver": 0
+  },
+  "detections": [
+    {
+      "class": "kids",
+      "confidence": 0.2615,
+      "box": [
+        534.7,
+        156.0,
+        924.1,
+        1262.6
+      ]
+    }
+  ],
+  "per_frame": [
+    {
+      "time": 0.0,
+      "counts": {
+        "kids": 1,
+        "caregiver": 0
+      },
+      "detections": [
+        {
+          "class": "kids",
+          "confidence": 0.2615,
+          "box": [
+            534.7,
+            156.0,
+            924.1,
+            1262.6
+          ]
+        }
+      ]
+    }
+  ],
+  "seconds": 0.06
+}

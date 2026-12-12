@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "childcare-vision"
+version = "0.1.0"
+description = "Runnable pipelines for the four childcare vision tasks in this repository"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Elsayed Elmandoh" }]
+
+[project.scripts]
+childcare-activity = "childcare_vision.activity.predict:main"
+childcare-emotion = "childcare_vision.emotion.predict:main"
+childcare-clothing = "childcare_vision.clothing.predict:main"
+childcare-detect = "childcare_vision.detection.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs a model on sample media (skipped with -m 'not slow')"]

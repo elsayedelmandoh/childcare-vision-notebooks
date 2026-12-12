@@ -1,0 +1,69 @@
+{
+  "task": "emotion",
+  "input": "samples/images/smiling_woman.jpg",
+  "kind": "image",
+  "model": "trpakov/vit-face-expression, rolled up to happy / neutral / sad",
+  "detector": "YuNet (opencv_zoo) + trpakov/vit-face-expression",
+  "window_seconds": 30.0,
+  "frames_analysed": 1,
+  "faces": [
+    {
+      "time": 0.0,
+      "track": 1,
+      "box": [
+        397,
+        209,
+        373,
+        479
+      ],
+      "expression": "happy",
+      "confidence": 0.9947,
+      "states": {
+        "happy": 0.9947,
+        "neutral": 0.0039,
+        "sad": 0.0014
+      },
+      "top": [
+        {
+          "label": "happy",
+          "prob": 0.9947
+        },
+        {
+          "label": "neutral",
+          "prob": 0.0022
+        },
+        {
+          "label": "surprise",
+          "prob": 0.0017
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "track": 1,
+      "frames": 1,
+      "share": {
+        "happy": 0.9947,
+        "neutral": 0.0039,
+        "sad": 0.0014
+      },
+      "state": "happy"
+    }
+  ],
+  "windows": [
+    {
+      "start": 0.0,
+      "end": 30.0,
+      "faces": 1,
+      "share": {
+        "happy": 0.9947,
+        "neutral": 0.0039,
+        "sad": 0.0014
+      },
+      "state": "happy"
+    }
+  ],
+  "state": "happy",
+  "seconds": 0.68
+}

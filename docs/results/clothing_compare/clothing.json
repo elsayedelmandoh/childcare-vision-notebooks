@@ -1,0 +1,56 @@
+{
+  "task": "clothing",
+  "input": "samples/images/uzbek_dress.jpg",
+  "model": "SegFormer B2 (ATR clothing), ResNet50 pooled features for the comparison",
+  "garments": [
+    {
+      "label": "Dress",
+      "area_px": 84556,
+      "coverage": 0.2584,
+      "box": [
+        30,
+        103,
+        688,
+        376
+      ],
+      "mean_rgb": [
+        183,
+        139,
+        92
+      ]
+    }
+  ],
+  "similarity": {
+    "pairs": [
+      {
+        "label": "Dress",
+        "cosine": 0.3718,
+        "area_px": [
+          84556,
+          61071
+        ]
+      }
+    ],
+    "outfit_cosine": 0.3718
+  },
+  "seconds": 4.11,
+  "compare": "samples/images/dress_dover.jpg",
+  "garments_compare": [
+    {
+      "label": "Dress",
+      "area_px": 61071,
+      "coverage": 0.1381,
+      "box": [
+        327,
+        154,
+        569,
+        526
+      ],
+      "mean_rgb": [
+        53,
+        43,
+        46
+      ]
+    }
+  ]
+}
