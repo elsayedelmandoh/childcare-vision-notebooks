@@ -1,8 +1,5 @@
 # Childcare vision
 
-Live demo: https://huggingface.co/spaces/elsayedelmandoh/childcare-vision-notebooks — a placeholder page for now; nothing runs there yet.
-
-
 Four computer-vision tasks around watching over a child: who is in the room, what they
 are doing, how they look, and what they are wearing. The notebooks that worked the
 problems out are still here as the record; `src/childcare_vision` is the part that runs,
@@ -19,6 +16,7 @@ with one entry point per task.
 - [What the numbers mean](#what-the-numbers-mean)
 - [Sample media](#sample-media)
 - [Limits](#limits)
+- [Licence and third-party models](#licence-and-third-party-models)
 - [Contributing](#contributing)
 - [Author](#author)
 
@@ -33,6 +31,11 @@ dress, then the figure being rebuilt. The recording is the real terminal session
 captured through a pty with its own output and timing and encoded to h264; there is no
 desktop on the machine that built it, so it is the terminal rather than a window manager.
 The poster frame is the last frame of the same run.
+
+There is no hosted demo. The
+[project page on Hugging Face](https://huggingface.co/spaces/elsayedelmandoh/childcare-vision-notebooks)
+is a static overview of the repository, not a running app; the four commands under
+[How to run each task](#how-to-run-each-task) are how you run it.
 
 ## What runs
 
@@ -197,6 +200,27 @@ there so each task can be run without downloading anything.
 - The detector was trained on 58 images from one nursery. It will not transfer to a
   different room, camera height or age group without more data.
 - Everything runs on CPU in seconds per image; nothing here is real-time.
+
+## Licence and third-party models
+
+This repository is MIT licensed; see [LICENSE](LICENSE). That covers the code, the
+notebooks and the documentation.
+
+The models and media carry their own terms, and two of them matter if you reuse this:
+
+- The fine-tuned detector `models/kids_caregivers_yolov8n.pt` was trained with
+  [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics), which is
+  **AGPL-3.0**. The weights inherit that licence, and so does anything built with them
+  under Ultralytics' terms; a commercial use needs Ultralytics' enterprise licence.
+- The clothing segmenter [mattmdjaga/segformer_b2_clothes](https://huggingface.co/mattmdjaga/segformer_b2_clothes)
+  marks its licence as "other" without naming one. Check the model card before using it
+  outside personal work.
+
+The expression classifier [trpakov/vit-face-expression](https://huggingface.co/trpakov/vit-face-expression)
+is Apache-2.0, the YuNet face detector from [opencv_zoo](https://github.com/opencv/opencv_zoo)
+is Apache-2.0, and the R2Plus1D-18 weights come with torchvision (BSD-3-Clause). The
+sample images and clip are listed with their sources and licences in
+[samples/SOURCES.md](samples/SOURCES.md).
 
 ## Contributing
 

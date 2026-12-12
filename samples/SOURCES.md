@@ -26,7 +26,7 @@ held-out validation frame from the public dataset and is labelled as such.
 
 | File | Source | Licence |
 | --- | --- | --- |
-| `kids_caregivers_yolov8n.pt` | trained here on the nursery_project v1 dataset, see `docs/training.md` | MIT (Ultralytics YOLOv8) |
+| `kids_caregivers_yolov8n.pt` | trained here on the nursery_project v1 dataset, see `docs/training.md` | AGPL-3.0 (Ultralytics YOLOv8, which the weights inherit) |
 | `face_detection_yunet_2023mar.onnx` | [opencv_zoo](https://github.com/opencv/opencv_zoo) | Apache 2.0 |
 
 Attribution for the CC BY-SA files is kept in this file and in the README, which is what
