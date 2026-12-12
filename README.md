@@ -1,5 +1,8 @@
 # Childcare vision
 
+Live demo: https://huggingface.co/spaces/elsayedelmandoh/childcare-vision-notebooks — a placeholder page for now; nothing runs there yet.
+
+
 Four computer-vision tasks around watching over a child: who is in the room, what they
 are doing, how they look, and what they are wearing. The notebooks that worked the
 problems out are still here as the record; `src/childcare_vision` is the part that runs,
