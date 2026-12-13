@@ -24,7 +24,7 @@ with one entry point per task.
 
 [![The four entry points running in a terminal, with their output.](docs/media/demo-poster.png)](docs/media/demo.mp4)
 
-Also on YouTube: [childcare-vision-notebooks — Childcare vision notebooks demo](https://youtu.be/bXycPbI0gMg).
+Also on YouTube: [childcare-vision-notebooks - demo of the vision notebooks](https://youtu.be/bXycPbI0gMg).
 
 Twenty-three seconds of the four entry points running on the sample media, with the
 output they print: nine kids and two caregivers in the clip, `playing` at 0.82, `happy`
